@@ -25,4 +25,12 @@ const sql = neon(process.env.DATABASE_URL || process.env.POSTGRES_URL);
       primary key (pagina, clave)
     )`;
   console.log('Tabla contenido lista');
+
+  // Intentos fallidos de login (límite contra adivinar contraseñas).
+  await sql`
+    create table if not exists login_intentos (
+      clave text not null,
+      creado timestamptz not null default now()
+    )`;
+  console.log('Tabla login_intentos lista');
 })();

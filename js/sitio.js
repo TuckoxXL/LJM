@@ -86,7 +86,12 @@
         try { datos = await respuesta.json(); } catch (e) { /* respuesta sin JSON */ }
 
         if (!respuesta.ok) {
-            const error = new Error(datos.error || 'Algo salió mal (' + respuesta.status + ').');
+            // El error puede venir como texto (nuestra API) o como objeto { code, message } (plataforma).
+            const crudo = datos.error != null ? datos.error : datos.message;
+            let mensaje = typeof crudo === 'string' ? crudo : (crudo && crudo.message) || '';
+            if (!mensaje) mensaje = 'Algo salió mal (' + respuesta.status + ').';
+            else if (typeof crudo === 'object' && crudo.code) mensaje += ' [' + crudo.code + ']';
+            const error = new Error(mensaje);
             error.estado = respuesta.status;
             throw error;
         }
@@ -351,6 +356,8 @@
             // Sin API (por ejemplo, abriendo el HTML suelto): se queda el contenido del HTML.
         }
         estado.contenidoListo = true;
+        window.maContenidoListo = true;
+        document.dispatchEvent(new CustomEvent('ma:contenido-listo'));
         actualizarBarra();
     }
 

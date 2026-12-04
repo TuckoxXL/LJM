@@ -817,3 +817,198 @@ body.ma-editando .button:hover {
         flex: 1;
     }
 }
+
+
+/* =========================================================
+   PANTALLA DE CARGA (logo LJM)
+   Siempre oscura (el logo tiene fondo negro), en cualquier tema.
+   Si el JS falla, se oculta sola a los pocos segundos.
+   ========================================================= */
+
+#ma-carga {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(22px, 5vh, 40px);
+    background:
+        radial-gradient(circle at 50% 42%, #14160f 0%, #070707 55%, #000 100%);
+    color: #e8ca88;
+    animation: ma-carga-auto .6s ease 9s forwards;
+}
+
+#ma-carga.ma-saliendo {
+    animation: none;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .7s ease, visibility 0s linear .7s;
+}
+
+#ma-carga.ma-saliendo .ma-carga-logo {
+    transform: scale(1.08);
+    transition: transform .7s ease;
+}
+
+#ma-carga.ma-saliendo .ma-carga-info {
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+
+.ma-carga-logo {
+    position: relative;
+    isolation: isolate;
+    width: min(58vmin, 330px);
+    aspect-ratio: 1;
+    animation: ma-carga-entrada 1s cubic-bezier(.2, .7, .2, 1) backwards;
+}
+
+.ma-carga-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    animation: ma-carga-brillo 2.4s ease-in-out infinite alternate;
+}
+
+/* Anillo de radar que gira */
+.ma-carga-logo::before {
+    content: "";
+    position: absolute;
+    inset: -16px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 0 230deg, rgba(201, 164, 92, .15) 280deg, rgba(240, 212, 150, .95) 360deg);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+    animation: ma-carga-giro 2.2s linear infinite;
+}
+
+/* Anillo punteado exterior, gira al revés */
+.ma-carga-logo::after {
+    content: "";
+    position: absolute;
+    inset: -30px;
+    border-radius: 50%;
+    border: 1px dashed rgba(201, 164, 92, .38);
+    animation: ma-carga-giro 16s linear infinite reverse;
+}
+
+/* Barrido de luz que recorre el logo (solo ilumina las partes con color) */
+.ma-carga-barrido {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+}
+
+.ma-carga-barrido::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 34%;
+    background: linear-gradient(to bottom, transparent, rgba(255, 232, 170, .95) 50%, transparent);
+    animation: ma-carga-barrido 2.4s ease-in-out infinite;
+}
+
+.ma-carga-info {
+    width: min(78vw, 320px);
+    text-align: center;
+    transition: opacity .3s ease;
+    animation: ma-carga-subir .9s ease .35s backwards;
+}
+
+.ma-carga-marca {
+    margin: 0 0 14px;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(.95rem, 2.6vw, 1.15rem);
+    font-weight: 600;
+    letter-spacing: .38em;
+    text-indent: .38em;
+    color: #e8ca88;
+}
+
+.ma-carga-barra {
+    position: relative;
+    height: 3px;
+    background: rgba(201, 164, 92, .18);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.ma-carga-barra span {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    transform-origin: left center;
+    transform: scaleX(var(--p, 0));
+    background: linear-gradient(90deg, #8a6a2c, #e8ca88);
+    box-shadow: 0 0 10px rgba(232, 202, 136, .6);
+}
+
+.ma-carga-linea {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: .68rem;
+    font-weight: 500;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: #9d978c;
+}
+
+.ma-carga-linea b {
+    font-weight: 600;
+    color: #c9a45c;
+    font-variant-numeric: tabular-nums;
+}
+
+@keyframes ma-carga-entrada {
+    from { opacity: 0; transform: scale(.8); filter: blur(8px); }
+    to   { opacity: 1; transform: scale(1);  filter: blur(0); }
+}
+
+@keyframes ma-carga-subir {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ma-carga-giro {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes ma-carga-brillo {
+    from { filter: drop-shadow(0 0 10px rgba(201, 164, 92, .15)); }
+    to   { filter: drop-shadow(0 0 26px rgba(201, 164, 92, .5)); }
+}
+
+@keyframes ma-carga-barrido {
+    from { transform: translateY(-110%); }
+    to   { transform: translateY(300%); }
+}
+
+@keyframes ma-carga-auto {
+    to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ma-carga-logo,
+    .ma-carga-info,
+    .ma-carga-logo img,
+    .ma-carga-logo::before,
+    .ma-carga-logo::after,
+    .ma-carga-barrido::after {
+        animation: none;
+    }
+
+    .ma-carga-barrido { display: none; }
+}

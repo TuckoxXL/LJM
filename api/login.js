@@ -1,9 +1,36 @@
-const { neon } = require('@neondatabase/serverless');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const { obtenerSql } = require('./_db');
 const { DURACION_SEGUNDOS, cookieDeSesion, mismoOrigen } = require('./_auth');
 
-const sql = neon(process.env.DATABASE_URL || process.env.POSTGRES_URL);
+// Límite de intentos fallidos por IP + usuario.
+const MAX_INTENTOS = 5;
+const VENTANA_MINUTOS = 15;
+
+// Hash falso: se compara igual cuando el usuario no existe, para que
+// la respuesta tarde lo mismo y no se pueda adivinar qué usuarios hay.
+const HASH_FALSO = bcrypt.hashSync('clave-falsa-para-igualar-tiempos', 10);
+
+function ipDelPedido(req) {
+  const reenviada = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  return reenviada || (req.socket && req.socket.remoteAddress) || 'desconocida';
+}
+
+async function asegurarTablaIntentos(sql) {
+  await sql`
+    create table if not exists login_intentos (
+      clave text not null,
+      creado timestamptz not null default now()
+    )`;
+}
+
+async function contarIntentos(sql, clave) {
+  const filas = await sql`
+    select count(*)::int as n from login_intentos
+    where clave = ${clave}
+      and creado > now() - (${VENTANA_MINUTOS}::int * interval '1 minute')`;
+  return filas[0].n;
+}
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
@@ -26,11 +53,29 @@ module.exports = async (req, res) => {
   }
 
   try {
+    const sql = obtenerSql();
+    const nombre = usuario.trim();
+    const clave = ipDelPedido(req) + '|' + nombre.toLowerCase();
+
+    await asegurarTablaIntentos(sql);
+    if (await contarIntentos(sql, clave) >= MAX_INTENTOS) {
+      return res.status(429).json({
+        error: 'Demasiados intentos. Esperá ' + VENTANA_MINUTOS + ' minutos y probá de nuevo.',
+      });
+    }
+
     const filas = await sql`
-      select id, usuario, password_hash, rol from usuarios where usuario = ${usuario.trim()}`;
+      select id, usuario, password_hash, rol from usuarios where usuario = ${nombre}`;
     const user = filas[0];
-    const ok = user && await bcrypt.compare(password, user.password_hash);
-    if (!ok) return res.status(401).json({ error: 'Usuario o contraseña incorrectos' });
+    const coincide = await bcrypt.compare(password, user ? user.password_hash : HASH_FALSO);
+
+    if (!user || !coincide) {
+      await sql`insert into login_intentos (clave) values (${clave})`;
+      await sql`delete from login_intentos where creado < now() - interval '1 day'`;
+      return res.status(401).json({ error: 'Usuario o contraseña incorrectos' });
+    }
+
+    await sql`delete from login_intentos where clave = ${clave}`;
 
     const token = jwt.sign(
       { id: user.id, usuario: user.usuario, rol: user.rol },

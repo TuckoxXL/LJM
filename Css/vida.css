@@ -1,0 +1,170 @@
+/* =========================================================
+   MILITARY AWARDS — pantalla de carga + detalles de vida
+   Se carga al final, así pisa lo justo de los otros CSS.
+   ========================================================= */
+
+:root {
+    --v-oliva: #7b8a4a;
+    --v-grano: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E");
+    --v-grano-op: 0.055;
+}
+
+:root[data-theme="light"] {
+    --v-grano: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.15  0 0 0 0 0.05  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E");
+    --v-grano-op: 0.07;
+}
+
+/* ---------- pantalla de carga ---------- */
+
+#loader {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #000;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    transition: opacity 0.8s ease, visibility 0s linear 0.8s;
+}
+
+html.cargando { background: #000; overflow: hidden; }
+html.cargando #loader { display: flex; }
+
+#loader.saliendo { opacity: 0; visibility: hidden; pointer-events: none; }
+#loader.saliendo .loader-logo { transform: scale(1.07); }
+
+.loader-logo {
+    position: relative;
+    width: min(68vmin, 440px);
+    aspect-ratio: 1;
+    animation: loader-entra 0.9s ease both;
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.loader-logo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* el logo apagado de fondo y el logo a color que se va "llenando" de abajo hacia arriba */
+.loader-base { filter: grayscale(1) brightness(0.3); }
+.loader-lleno { clip-path: inset(calc(100% - var(--p, 0%)) 0 0 0); }
+
+.loader-info {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    color: #d9c48a;
+    font-family: 'Cinzel', Georgia, serif;
+}
+
+.loader-num {
+    min-width: 2.2ch;
+    text-align: right;
+    font-size: 34px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.loader-pct { font-size: 15px; opacity: 0.7; }
+
+.loader-txt {
+    margin-left: 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: #8c917a;
+}
+
+@keyframes loader-entra { from { opacity: 0; transform: scale(0.96); } }
+
+/* ---------- el título cae como un sello al terminar de cargar ---------- */
+
+html.cargando .hero h1 { opacity: 0; }
+
+body.con-sello .hero h1 {
+    animation: sello 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes sello {
+    0%   { opacity: 0; transform: scale(1.16); filter: blur(7px); }
+    55%  { opacity: 1; filter: blur(0); }
+    75%  { transform: scale(0.985); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- grano de película (da textura, no se nota a simple vista) ---------- */
+
+html::after {
+    content: "";
+    position: fixed;
+    inset: -60px;
+    z-index: 90;
+    pointer-events: none;
+    background: var(--v-grano);
+    opacity: var(--v-grano-op);
+    animation: grano 0.9s steps(1) infinite;
+}
+
+@keyframes grano {
+    0%   { transform: translate(0, 0); }
+    20%  { transform: translate(-31px, 17px); }
+    40%  { transform: translate(24px, -40px); }
+    60%  { transform: translate(-12px, 33px); }
+    80%  { transform: translate(37px, 9px); }
+}
+
+/* ---------- las tres estrellas del logo reemplazan la línea dorada ---------- */
+
+html .gold-divider {
+    width: 56px;
+    height: 12px;
+    background: var(--gold, #c9a45c);
+    -webkit-mask: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 12'%3E%3Cpolygon points='10.0,2.8 10.9,5.2 13.4,5.3 11.4,6.9 12.1,9.3 10.0,7.9 7.9,9.3 8.6,6.9 6.6,5.3 9.1,5.2'/%3E%3Cpolygon points='28.0,0.0 29.5,4.0 33.7,4.1 30.4,6.8 31.5,10.9 28.0,8.5 24.5,10.9 25.6,6.8 22.3,4.1 26.5,4.0'/%3E%3Cpolygon points='46.0,2.8 46.9,5.2 49.4,5.3 47.4,6.9 48.1,9.3 46.0,7.9 43.9,9.3 44.6,6.9 42.6,5.3 45.1,5.2'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 12'%3E%3Cpolygon points='10.0,2.8 10.9,5.2 13.4,5.3 11.4,6.9 12.1,9.3 10.0,7.9 7.9,9.3 8.6,6.9 6.6,5.3 9.1,5.2'/%3E%3Cpolygon points='28.0,0.0 29.5,4.0 33.7,4.1 30.4,6.8 31.5,10.9 28.0,8.5 24.5,10.9 25.6,6.8 22.3,4.1 26.5,4.0'/%3E%3Cpolygon points='46.0,2.8 46.9,5.2 49.4,5.3 47.4,6.9 48.1,9.3 46.0,7.9 43.9,9.3 44.6,6.9 42.6,5.3 45.1,5.2'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ---------- íconos propios en vez de emojis ---------- */
+
+.hall-icon svg { width: 46px; height: 46px; }
+
+/* ---------- edición en curso: punto "en vivo" ---------- */
+
+.edition-badge::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: var(--on-gold, #110e08);
+    vertical-align: 1px;
+    animation: latido 1.8s ease-in-out infinite;
+}
+
+@keyframes latido { 50% { opacity: 0.2; } }
+
+/* ---------- las tarjetas de ediciones se iluminan donde apunta el mouse ---------- */
+
+.edition-card { overflow: hidden; }
+
+.edition-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(201, 164, 92, 0.16), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.edition-card:hover::after { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+    html::after { animation: none; }
+}

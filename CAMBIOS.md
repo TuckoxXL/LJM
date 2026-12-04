@@ -22,3 +22,23 @@
 
 ## Para agregar un texto editable nuevo
 Ponele `data-edit="una-clave-unica"` al elemento (que no tenga otras etiquetas adentro).
+
+## Seguridad del login
+- La conexión a la base se crea al usar la API (`api/_db.js`): si falta `DATABASE_URL`
+  ahora responde con un error claro en vez de romper la función al cargarse.
+- Máximo 5 intentos fallidos cada 15 minutos por IP + usuario (tabla `login_intentos`,
+  se crea sola o con `node scripts/crear-tabla.js`). Responde 429 al pasarse.
+- Si el usuario no existe también se compara contra un hash falso, para que la
+  respuesta tarde igual y no se pueda saber qué usuarios existen.
+
+## Mensajes de error
+- Si el servidor devuelve un error como objeto (por ejemplo, de la plataforma), ahora se muestra
+  su mensaje y código en vez de "[object Object]".
+
+## Pantalla de carga
+- Logo LJM (`img/logo-ljm.webp`) con anillo de radar, barrido de luz y barra de progreso real.
+- La primera visita de la sesión muestra la animación completa (~2,6 s); al cambiar de página
+  es una versión corta (~0,8 s). Se cierra cuando la página y los textos editables ya cargaron.
+- Respeta «reducir movimiento» del sistema y se oculta sola a los 9 s si falla el JS.
+- Archivos: `js/carga.js`, estilos al final de `Css/sitio.css`, y el bloque `#ma-carga`
+  al comienzo del `<body>` de cada página.

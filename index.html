@@ -30,9 +30,25 @@
 
     <link rel="stylesheet" href="/Css/index.css">
     <link rel="stylesheet" href="/Css/sitio.css">
+    <link rel="preload" as="image" href="/img/logo-ljm.webp" type="image/webp">
 </head>
 
 <body data-pagina="index">
+
+    <!-- PANTALLA DE CARGA -->
+    <div id="ma-carga" role="status" aria-live="polite" aria-label="Cargando">
+        <div class="ma-carga-logo">
+            <img src="/img/logo-ljm.webp" alt="Escudo de La Junta Militar" width="330" height="330" fetchpriority="high">
+            <div class="ma-carga-barrido"></div>
+        </div>
+        <div class="ma-carga-info">
+            <p class="ma-carga-marca">MILITARY AWARDS</p>
+            <div class="ma-carga-barra"><span></span></div>
+            <div class="ma-carga-linea"><span data-carga-texto>Estableciendo conexión</span><b data-carga-pct>0%</b></div>
+        </div>
+    </div>
+    <noscript><style>#ma-carga { display: none; }</style></noscript>
+
 
     <!-- HEADER -->
 
@@ -75,7 +91,7 @@
                 <div class="hero-line"></div>
 
                 <p class="hero-description" data-edit="hero-descripcion">
-                    Un reconocimiento a los protagonistas o protagonistEs, las historias
+                    Un reconocimiento a los protagonistas, las historias
                     y los momentos que marcaron el año.
                     Una celebración de nuestra historia y de quienes forman parte de ella.
                 </p>
@@ -250,8 +266,8 @@
 
     <!-- JAVASCRIPT (login, cierre de sesión, modo edición y tema) -->
     <script src="/js/sitio.js"></script>
+    <script src="/js/carga.js"></script>
 
 </body>
 
 </html>
-<!-- prueba de push -->

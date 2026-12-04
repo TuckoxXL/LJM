@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="./Css/edicion-2025.css">
     <link rel="stylesheet" href="./Css/edicion-2026.css">
     <link rel="stylesheet" href="./Css/sitio.css">
+    <link rel="preload" as="image" href="./img/logo-ljm.webp" type="image/webp">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,6 +32,21 @@
 </head>
 
 <body data-pagina="edicion-2026">
+
+    <!-- PANTALLA DE CARGA -->
+    <div id="ma-carga" role="status" aria-live="polite" aria-label="Cargando">
+        <div class="ma-carga-logo">
+            <img src="./img/logo-ljm.webp" alt="Escudo de La Junta Militar" width="330" height="330" fetchpriority="high">
+            <div class="ma-carga-barrido"></div>
+        </div>
+        <div class="ma-carga-info">
+            <p class="ma-carga-marca">MILITARY AWARDS</p>
+            <div class="ma-carga-barra"><span></span></div>
+            <div class="ma-carga-linea"><span data-carga-texto>Estableciendo conexión</span><b data-carga-pct>0%</b></div>
+        </div>
+    </div>
+    <noscript><style>#ma-carga { display: none; }</style></noscript>
+
 
     <header>
         <a href="index.html" class="brand">
@@ -108,6 +124,7 @@
     </footer>
 
     <script src="./js/sitio.js"></script>
+    <script src="./js/carga.js"></script>
     <script src="./js/ternas.js"></script>
 
     <!-- TERNAS 2026: se cargan desde «Editar página» → «Editar ternas».

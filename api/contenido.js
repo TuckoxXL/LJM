@@ -3,10 +3,8 @@
 //   POST /api/contenido { pagina, cambios }    -> guarda cambios                    (solo admin)
 //        cambios = { clave: "texto nuevo" }    (si el valor es null, vuelve al texto original)
 //   POST /api/contenido { pagina, restablecer: true } -> borra todos los cambios de esa página
-const { neon } = require('@neondatabase/serverless');
+const { obtenerSql } = require('./_db');
 const { obtenerSesion, mismoOrigen } = require('./_auth');
-
-const sql = neon(process.env.DATABASE_URL || process.env.POSTGRES_URL);
 
 const PAGINA_VALIDA = /^[a-z0-9-]{1,40}$/;
 const CLAVE_VALIDA = /^[a-zA-Z0-9_.-]{1,80}$/;
@@ -17,6 +15,7 @@ let tablaLista = false;
 
 async function asegurarTabla() {
   if (tablaLista) return;
+  const sql = obtenerSql();
   await sql`
     create table if not exists contenido (
       pagina text not null,
@@ -30,6 +29,7 @@ async function asegurarTabla() {
 }
 
 async function leerPagina(pagina) {
+  const sql = obtenerSql();
   const filas = await sql`select clave, valor from contenido where pagina = ${pagina}`;
   const contenido = {};
   for (const fila of filas) contenido[fila.clave] = fila.valor;
@@ -54,6 +54,7 @@ async function manejarGet(req, res) {
 }
 
 async function manejarPost(req, res) {
+  const sql = obtenerSql();
   if (!mismoOrigen(req)) return res.status(403).json({ error: 'Origen no permitido' });
 
   const sesion = obtenerSesion(req);
