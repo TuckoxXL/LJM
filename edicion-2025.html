@@ -1,31 +1,32 @@
+
 <!DOCTYPE html>
 <html lang="es" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080808">
+    <meta name="theme-color" content="#080b08">
     <title>Military Awards 2025 | LJM</title>
 
     <script>
         (function () {
             try {
                 var tema = localStorage.getItem('ma-tema');
-                if (tema === 'light' || tema === 'dark') document.documentElement.setAttribute('data-theme', tema);
-            } catch (e) { }
+                if (tema === 'light' || tema === 'dark') {
+                    document.documentElement.setAttribute('data-theme', tema);
+                }
+            } catch (e) {}
         })();
     </script>
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
     <link rel="stylesheet" href="./Css/edicion-2025.css">
     <link rel="stylesheet" href="./Css/sitio.css">
     <link rel="preload" as="image" href="./img/logo-ljm.webp" type="image/webp">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
 </head>
 
@@ -34,18 +35,26 @@
     <!-- PANTALLA DE CARGA -->
     <div id="ma-carga" role="status" aria-live="polite" aria-label="Cargando">
         <div class="ma-carga-logo">
-            <img src="./img/logo-ljm.webp" alt="Escudo de La Junta Militar" width="330" height="330" fetchpriority="high">
+            <img src="./img/logo-ljm.webp" alt="Escudo de La Junta Militar"
+                width="330" height="330" fetchpriority="high">
             <div class="ma-carga-barrido"></div>
         </div>
+
         <div class="ma-carga-info">
             <p class="ma-carga-marca">MILITARY AWARDS</p>
             <div class="ma-carga-barra"><span></span></div>
-            <div class="ma-carga-linea"><span data-carga-texto>Estableciendo conexión</span><b data-carga-pct>0%</b></div>
+            <div class="ma-carga-linea">
+                <span data-carga-texto>Estableciendo conexión</span>
+                <b data-carga-pct>0%</b>
+            </div>
         </div>
     </div>
-    <noscript><style>#ma-carga { display: none; }</style></noscript>
 
+    <noscript>
+        <style>#ma-carga { display: none; }</style>
+    </noscript>
 
+    <!-- HEADER -->
     <header>
         <a href="index.html" class="brand">
             <div class="brand-symbol" data-edit="marca-simbolo">LJM</div>
@@ -56,80 +65,125 @@
         </a>
 
         <div class="ma-header-actions">
-            <a href="index.html" class="back-link" data-edit="volver">← VOLVER AL INICIO</a>
-            <button type="button" class="ma-theme-toggle" data-tema-boton aria-label="Cambiar tema"></button>
-            <button type="button" class="ma-session-button" data-sesion-boton>Iniciar sesión</button>
+            <a href="index.html" class="back-link" data-edit="volver">
+                ← VOLVER AL INICIO
+            </a>
+            <button type="button" class="ma-theme-toggle"
+                data-tema-boton aria-label="Cambiar tema"></button>
+            <button type="button" class="ma-session-button"
+                data-sesion-boton>Iniciar sesión</button>
         </div>
     </header>
 
     <main>
+
+        <!-- PORTADA -->
         <section class="hero">
-            <p class="hero-label" data-edit="hero-etiqueta">SEGUNDA EDICIÓN</p>
+            <p class="hero-label" data-edit="hero-etiqueta">
+                SEGUNDA EDICIÓN
+            </p>
+
             <h1>
                 <span data-edit="hero-titulo-1">MILITARY</span>
                 <span class="gold" data-edit="hero-titulo-2">AWARDS</span>
             </h1>
+
             <div class="hero-line"></div>
+
             <p class="hero-description" data-edit="hero-descripcion">
                 Una noche para recordar los momentos, las hazañas y las figuras
                 que marcaron la historia de La Junta Militar.
             </p>
+
             <div class="edition-year" data-edit="hero-anio">2025</div>
+
+           <div class="edition-status">
+                <span></span>
+                EDICIÓN FINALIZADA
+            </div>
         </section>
 
+        <!-- MILITAR DEL AÑO -->
         <section class="main-award">
             <div class="main-award-box">
-                <p class="main-award-label" data-edit="premio-etiqueta">MÁXIMO RECONOCIMIENTO</p>
+
+                <p class="main-award-label" data-edit="premio-etiqueta">
+                    MÁXIMO RECONOCIMIENTO
+                </p>
+
                 <h2 data-edit="premio-titulo">MILITAR DEL AÑO</h2>
 
                 <div class="main-award-divider"></div>
 
-                <p class="main-award-winner" data-edit="premio-ganador">SEBA</p>
-                <p class="main-award-percent">
-                    <span data-edit="premio-porcentaje">25%</span>
-                    <span class="detalle" data-edit="premio-votos">· 2 VOTOS</span>
+                <p class="main-award-winner" data-edit="premio-ganador">
+                    SEBA
+                </p>
+
+              <p class="main-award-percent" data-edit="premio-porcentaje">
+                    28,6% DE LOS VOTOS
+                    <span class="detalle">· 2 DE 8 VOTOS</span>
                 </p>
 
                 <p class="main-award-description" data-edit="premio-descripcion">
-                    Ganador oficial de Militar del Año 2025.
-                    Tras el empate en votos, Juan cedió voluntariamente
-                    la victoria a Seba.
+                    Tras un empate en votos entre Seba y Juan, Juan decidió
+                    ceder voluntariamente el reconocimiento a Seba,
+                    convirtiéndolo en el ganador oficial de Militar del Año 2025.
                 </p>
 
-                <div class="official-winner" data-edit="premio-sello">GANADOR OFICIAL</div>
+                <div class="official-winner" data-edit="premio-sello">
+                    GANADOR OFICIAL
+                </div>
+
             </div>
         </section>
 
+        <!-- RESULTADOS -->
         <section class="results-section">
+
             <div class="section-heading">
-                <p data-edit="resultados-sobretitulo">LOS RESULTADOS</p>
+                <p data-edit="resultados-sobretitulo">LOS PREMIADOS</p>
+
                 <h2>
                     <span data-edit="resultados-titulo">TERNAS</span>
                     <span class="gold" data-edit="resultados-anio">2025</span>
                 </h2>
+
                 <div class="gold-divider"></div>
+
                 <small id="resumen-ternas">13 CATEGORÍAS · 8 VOTANTES</small>
             </div>
 
             <div class="results-grid" id="results-grid"></div>
+
         </section>
+
     </main>
 
+    <!-- FOOTER -->
     <footer>
-        <div class="footer-brand" data-edit="footer-marca">LA JUNTA MILITAR</div>
+        <div class="footer-brand" data-edit="footer-marca">
+            LA JUNTA MILITAR
+        </div>
+
         <p data-edit="footer-subtitulo">MILITARY AWARDS 2025</p>
-        <small data-edit="footer-lema">Una historia escrita por sus integrantes.</small>
+
+        <small data-edit="footer-lema">
+            Una historia escrita por sus integrantes.
+        </small>
     </footer>
 
+    <!-- SCRIPTS DEL SITIO -->
     <script src="./js/sitio.js"></script>
     <script src="./js/carga.js"></script>
     <script src="./js/ternas.js"></script>
 
-    <!-- RESULTADOS (datos originales: el admin los puede cambiar desde «Editar ternas») -->
+    <!-- RESULTADOS OFICIALES 2025 -->
     <script>
         const datos2025 = {
             totalVotes: 8,
+
             categories: [
+
                 {
                     name: "Aporte del Año",
                     candidates: [
@@ -137,6 +191,7 @@
                         { name: "Seba administrando y configurando los directos", votes: 2 }
                     ]
                 },
+
                 {
                     name: "Juego Decepción del Año",
                     candidates: [
@@ -145,6 +200,7 @@
                         { name: "Euro Truck", votes: 2 }
                     ]
                 },
+
                 {
                     name: "Juego del Año",
                     candidates: [
@@ -153,6 +209,7 @@
                         { name: "Rocket League", votes: 1 }
                     ]
                 },
+
                 {
                     name: "Cadete del Año",
                     candidates: [
@@ -160,6 +217,7 @@
                         { name: "Santino", votes: 1 }
                     ]
                 },
+
                 {
                     name: "Dupla del Año",
                     candidates: [
@@ -167,6 +225,7 @@
                         { name: "Mauri y Wini", votes: 2 }
                     ]
                 },
+
                 {
                     name: "Desaparecido del Año",
                     candidates: [
@@ -174,6 +233,7 @@
                         { name: "Sas", votes: 3 }
                     ]
                 },
+
                 {
                     name: "Momento del Año",
                     candidates: [
@@ -186,6 +246,7 @@
                         { name: "Dale vidrio molido (Juan)", votes: 1 }
                     ]
                 },
+
                 {
                     name: "Mayor Fail del Año",
                     candidates: [
@@ -194,6 +255,7 @@
                         { name: "Fail con granada", votes: 2 }
                     ]
                 },
+
                 {
                     name: "Mejor Papa",
                     candidates: [
@@ -204,6 +266,7 @@
                         { name: "Ruben I", votes: 1 }
                     ]
                 },
+
                 {
                     name: "Mejor Clip de Stream",
                     candidates: [
@@ -214,6 +277,7 @@
                         { name: "Mauri y su jugada", votes: 1 }
                     ]
                 },
+
                 {
                     name: "Mejores Externos LJM",
                     candidates: [
@@ -222,6 +286,7 @@
                         { name: "Juan Cruz (Buenos Aires)", votes: 1 }
                     ]
                 },
+
                 {
                     name: "Mejor Momento Salta",
                     candidates: [
@@ -230,8 +295,10 @@
                         { name: "La casa rechina (Sas)", votes: 2 }
                     ]
                 },
+
                 {
                     name: "Militar del Año",
+                    main: true,
                     candidates: [
                         { name: "Seba", votes: 2, winner: true, official: true },
                         { name: "Juan", votes: 2, tied: true },
@@ -241,11 +308,13 @@
                         { name: "Tomi", votes: 1 }
                     ]
                 }
+
             ]
         };
 
-        function plural(cantidad, singular, plural) {
-            return cantidad + " " + (cantidad === 1 ? singular : plural);
+        function plural(cantidad, singular, pluralTexto) {
+            return cantidad + " " +
+                (cantidad === 1 ? singular : pluralTexto);
         }
 
         function dibujarTernas(datos, h) {
@@ -253,43 +322,64 @@
             resultsGrid.replaceChildren();
 
             document.getElementById("resumen-ternas").textContent =
-                plural(datos.categories.length, "CATEGORÍA", "CATEGORÍAS") + " · " +
+                plural(datos.categories.length, "CATEGORÍA", "CATEGORÍAS") +
+                " · " +
                 plural(datos.totalVotes, "VOTANTE", "VOTANTES");
 
             if (!datos.categories.length) {
-                resultsGrid.innerHTML = '<p class="results-empty">Todavía no hay ternas cargadas.</p>';
+                resultsGrid.innerHTML =
+                    '<p class="results-empty">Todavía no hay ternas cargadas.</p>';
                 return;
             }
 
             datos.categories.forEach((category, index) => {
+
                 const card = document.createElement("article");
-                card.className = category.main ? "result-card destacada" : "result-card";
+
+                card.className = category.main
+                    ? "result-card destacada"
+                    : "result-card";
 
                 const candidatesHTML = category.candidates.map(candidate => {
+
                     const estado = h.estadoCandidato(candidate, category);
 
                     let statusHTML = "";
+
                     if (estado === "oficial") {
-                        statusHTML = '<span class="winner-label official-label">GANADOR OFICIAL</span>';
+                        statusHTML =
+                            '<span class="winner-label official-label">GANADOR OFICIAL</span>';
                     } else if (estado === "ganador") {
-                        statusHTML = '<span class="winner-label">GANADOR</span>';
+                        statusHTML =
+                            '<span class="winner-label">GANADOR</span>';
                     } else if (estado === "empate") {
-                        statusHTML = '<span class="tie-label">EMPATE EN VOTOS</span>';
+                        statusHTML =
+                            '<span class="tie-label">EMPATE EN VOTOS</span>';
                     }
 
                     return `
                         <div class="candidate">
                             <div class="candidate-info">
-                                <span class="candidate-name">${h.escapeHTML(candidate.name)}</span>
+                                <span class="candidate-name">
+                                    ${h.escapeHTML(candidate.name)}
+                                </span>
+
                                 <div class="candidate-result">
-                                    <span class="candidate-percent">${h.formatoPorcentaje(candidate.votes, datos.totalVotes)}</span>
-                                    <span class="candidate-votes">${plural(candidate.votes, "voto", "votos")}</span>
+                                    <span class="candidate-percent">
+                                        ${h.formatoPorcentaje(candidate.votes, datos.totalVotes)}
+                                    </span>
+
+                                    <span class="candidate-votes">
+                                        ${plural(candidate.votes, "voto", "votos")}
+                                    </span>
                                 </div>
                             </div>
 
                             <div class="progress-bar">
-                                <div class="progress-fill ${estado === "oficial" ? "official-fill" : ""}"
-                                     style="width: ${h.anchoBarra(candidate.votes, datos.totalVotes)}%"></div>
+                                <div
+                                    class="progress-fill ${estado === "oficial" ? "official-fill" : ""}"
+                                    style="width: ${h.anchoBarra(candidate.votes, datos.totalVotes)}%">
+                                </div>
                             </div>
 
                             ${statusHTML}
@@ -299,11 +389,16 @@
 
                 card.innerHTML = `
                     <div class="main-category">
-                        <span class="category-number">${String(index + 1).padStart(2, "0")}</span>
+                        <span class="category-number">
+                            ${String(index + 1).padStart(2, "0")}
+                        </span>
+
                         <h3>${h.escapeHTML(category.name)}</h3>
                     </div>
+
                     <div class="candidate-list">
-                        ${candidatesHTML || '<p class="results-empty">Sin candidatos todavía.</p>'}
+                        ${candidatesHTML ||
+                            '<p class="results-empty">Sin candidatos todavía.</p>'}
                     </div>
                 `;
 
@@ -311,9 +406,11 @@
             });
         }
 
-        Ternas.iniciar({ datos: datos2025, render: dibujarTernas });
+        Ternas.iniciar({
+            datos: datos2025,
+            render: dibujarTernas
+        });
     </script>
 
 </body>
-
 </html>

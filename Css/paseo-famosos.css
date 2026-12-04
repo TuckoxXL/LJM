@@ -1,0 +1,491 @@
+
+/* =========================================
+   PASEO DE LOS FAMOSOS
+   MILITARY AWARDS - LJM
+========================================= */
+
+
+/* =========================================
+   PORTADA
+========================================= */
+
+.famosos-hero {
+    min-height: 500px;
+    padding: 160px 8% 100px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(8, 8, 8, 0.72),
+            rgba(8, 8, 8, 0.96)
+        ),
+        url('https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=2000&q=85')
+        center/cover;
+}
+
+.famosos-hero-content {
+    width: 100%;
+    max-width: 900px;
+    animation: famososEntrada 0.9s ease;
+}
+
+.famosos-overline {
+    color: var(--accent-strong);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+.famosos-hero h1 {
+    color: var(--text);
+    font-family: 'Cinzel', serif;
+    font-size: clamp(38px, 6vw, 76px);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 4px;
+}
+
+.famosos-hero h1 span {
+    display: block;
+    color: var(--accent-strong);
+}
+
+.famosos-divider {
+    width: 75px;
+    height: 2px;
+    margin: 28px auto;
+    background: var(--gold);
+}
+
+.famosos-intro {
+    max-width: 680px;
+    margin: auto;
+    color: var(--text-soft);
+    font-size: 12px;
+    line-height: 2;
+    letter-spacing: 0.4px;
+}
+
+
+/* =========================================
+   SECCIONES
+========================================= */
+
+.famosos-section {
+    padding: 90px 7%;
+    background: var(--bg);
+}
+
+.famosos-section-heading {
+    max-width: 750px;
+    margin: 0 auto 60px;
+    text-align: center;
+}
+
+.famosos-section-heading h2 {
+    color: var(--text);
+    font-family: 'Cinzel', serif;
+    font-size: clamp(27px, 4vw, 43px);
+    font-weight: 500;
+    letter-spacing: 2px;
+    line-height: 1.4;
+}
+
+.famosos-section-heading h2 span {
+    display: block;
+    color: var(--accent-strong);
+}
+
+.famosos-section-heading > p:last-child {
+    max-width: 600px;
+    margin: 18px auto 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   CUADRÍCULA
+   DOS TARJETAS POR FILA
+========================================= */
+
+.famosos-grid {
+    width: 100%;
+    max-width: 1450px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
+}
+
+
+/* =========================================
+   TARJETA DE CADA PERSONA
+========================================= */
+
+.famoso-card {
+    min-width: 0;
+    min-height: 310px;
+
+    display: grid;
+    grid-template-columns: minmax(180px, 0.9fr) minmax(0, 1.1fr);
+
+    background: linear-gradient(
+        145deg,
+        var(--card-a),
+        var(--card-b)
+    );
+
+    border: 1px solid var(--line);
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        background 0.3s ease;
+}
+
+.famoso-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+    background: var(--card-hover);
+}
+
+
+/* =========================================
+   MARCO DE IMAGEN
+========================================= */
+
+.famoso-imagen {
+    position: relative;
+    min-height: 310px;
+    padding: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(201, 164, 92, 0.09),
+            rgba(0, 0, 0, 0.25)
+        ),
+        var(--surface);
+
+    border-right: 1px solid var(--line);
+}
+
+.famoso-imagen::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px dashed rgba(201, 164, 92, 0.42);
+    pointer-events: none;
+}
+
+.famoso-imagen span {
+    position: relative;
+    z-index: 1;
+
+    color: var(--accent);
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+
+/* =========================================
+   INFORMACIÓN DE LA PERSONA
+========================================= */
+
+.famoso-info {
+    min-width: 0;
+    padding: 30px 25px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.famoso-rango {
+    color: var(--accent);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.6;
+}
+
+.famoso-info h3 {
+    margin-top: 13px;
+
+    color: var(--text);
+    font-family: 'Cinzel', serif;
+    font-size: clamp(19px, 2vw, 27px);
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.famoso-linea {
+    width: 45px;
+    height: 2px;
+    margin: 18px 0;
+
+    background: var(--gold);
+}
+
+.famoso-info p {
+    color: var(--text-soft);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   SEPARADOR DE EXTRAS
+========================================= */
+
+.famosos-separador {
+    padding: 65px 8% 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+
+    background: var(--bg-alt);
+}
+
+.famosos-separador-linea {
+    flex: 1;
+    max-width: 350px;
+    height: 1px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--gold)
+    );
+}
+
+.famosos-separador-linea:last-child {
+    background: linear-gradient(
+        to left,
+        transparent,
+        var(--gold)
+    );
+}
+
+.famosos-separador-texto {
+    text-align: center;
+}
+
+.famosos-separador-texto > span {
+    color: var(--accent);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 4px;
+}
+
+.famosos-separador-texto h2 {
+    margin-top: 12px;
+
+    color: var(--text);
+    font-family: 'Cinzel', serif;
+    font-size: clamp(23px, 3vw, 34px);
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+.famosos-separador-texto h2 strong {
+    color: var(--accent-strong);
+}
+
+.famosos-separador-texto p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   EXTRAS
+========================================= */
+
+.famosos-extras {
+    padding-top: 45px;
+    background: var(--bg-alt);
+    padding-bottom: 100px;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    text-align: center;
+}
+
+
+/* =========================================
+   ANIMACIÓN
+========================================= */
+
+@keyframes famososEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .famosos-section {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .famosos-grid {
+        gap: 18px;
+    }
+
+    .famoso-card {
+        grid-template-columns: minmax(140px, 0.85fr) minmax(0, 1.15fr);
+    }
+
+    .famoso-info {
+        padding: 23px 18px;
+    }
+
+}
+
+
+/* =========================================
+   CELULARES
+========================================= */
+
+@media (max-width: 720px) {
+
+    .famosos-hero {
+        min-height: 440px;
+        padding: 140px 7% 75px;
+    }
+
+    .famosos-hero h1 {
+        letter-spacing: 2px;
+    }
+
+    .famosos-overline {
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
+
+    .famosos-section {
+        padding: 65px 6%;
+    }
+
+    .famosos-section-heading {
+        margin-bottom: 40px;
+    }
+
+    .famosos-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .famoso-card {
+        min-height: 270px;
+        grid-template-columns: minmax(125px, 0.85fr) minmax(0, 1.15fr);
+    }
+
+    .famoso-imagen {
+        min-height: 270px;
+    }
+
+    .famoso-info {
+        padding: 22px 18px;
+    }
+
+    .famoso-info h3 {
+        font-size: 21px;
+    }
+
+    .famoso-info p {
+        font-size: 10px;
+    }
+
+    .famosos-separador {
+        padding: 50px 5% 25px;
+        gap: 15px;
+    }
+
+    .famosos-separador-texto > span {
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+
+}
+
+
+/* =========================================
+   CELULARES PEQUEÑOS
+========================================= */
+
+@media (max-width: 420px) {
+
+    .famoso-card {
+        grid-template-columns: 1fr;
+    }
+
+    .famoso-imagen {
+        min-height: 300px;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .famoso-info {
+        min-height: 210px;
+        padding: 25px;
+    }
+
+}
+
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .famosos-hero-content {
+        animation: none;
+    }
+
+    .famoso-card {
+        transition: none;
+    }
+
+}

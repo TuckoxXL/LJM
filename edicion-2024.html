@@ -1,31 +1,33 @@
 <!DOCTYPE html>
 <html lang="es" data-theme="dark">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080808">
-
-    <title>Military Awards 2024 | La Junta Militar</title>
+    <meta name="theme-color" content="#080b10">
+    <title>Military Awards 2024 | LJM</title>
 
     <script>
         (function () {
             try {
                 var tema = localStorage.getItem('ma-tema');
-                if (tema === 'light' || tema === 'dark') document.documentElement.setAttribute('data-theme', tema);
+                if (tema === 'light' || tema === 'dark') {
+                    document.documentElement.setAttribute('data-theme', tema);
+                }
             } catch (e) { }
         })();
     </script>
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="./Css/edicion-2024.css">
     <link rel="stylesheet" href="./Css/sitio.css">
     <link rel="preload" as="image" href="./img/logo-ljm.webp" type="image/webp">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
 </head>
 
 <body data-pagina="edicion-2024">
@@ -33,170 +35,211 @@
     <!-- PANTALLA DE CARGA -->
     <div id="ma-carga" role="status" aria-live="polite" aria-label="Cargando">
         <div class="ma-carga-logo">
-            <img src="./img/logo-ljm.webp" alt="Escudo de La Junta Militar" width="330" height="330" fetchpriority="high">
+            <img src="./img/logo-ljm.webp" alt="Escudo de La Junta Militar" width="330" height="330"
+                fetchpriority="high">
             <div class="ma-carga-barrido"></div>
         </div>
+
         <div class="ma-carga-info">
             <p class="ma-carga-marca">MILITARY AWARDS</p>
             <div class="ma-carga-barra"><span></span></div>
-            <div class="ma-carga-linea"><span data-carga-texto>Estableciendo conexión</span><b data-carga-pct>0%</b></div>
+            <div class="ma-carga-linea">
+                <span data-carga-texto>Estableciendo conexión</span>
+                <b data-carga-pct>0%</b>
+            </div>
         </div>
     </div>
-    <noscript><style>#ma-carga { display: none; }</style></noscript>
 
+    <noscript>
+        <style>
+            #ma-carga {
+                display: none;
+            }
+        </style>
+    </noscript>
 
     <!-- HEADER -->
     <header>
         <a href="index.html" class="brand">
             <div class="brand-symbol" data-edit="marca-simbolo">LJM</div>
-
             <div class="brand-text">
-                <h2 data-edit="marca-titulo">MILITARY AWARDS</h2>
-                <p data-edit="marca-subtitulo">LA JUNTA MILITAR</p>
+                <span data-edit="marca-titulo">LA JUNTA MILITAR</span>
+                <small data-edit="marca-subtitulo">MILITARY AWARDS</small>
             </div>
         </a>
 
         <div class="ma-header-actions">
-            <a href="index.html" class="back-link" data-edit="volver">VOLVER AL INICIO</a>
+            <a href="index.html" class="back-link" data-edit="volver">
+                ← VOLVER AL INICIO
+            </a>
             <button type="button" class="ma-theme-toggle" data-tema-boton aria-label="Cambiar tema"></button>
             <button type="button" class="ma-session-button" data-sesion-boton>Iniciar sesión</button>
         </div>
     </header>
 
-    <!-- PORTADA -->
-    <section class="hero">
-        <span class="hero-label" data-edit="hero-etiqueta">ARCHIVO HISTÓRICO · PRIMERA EDICIÓN</span>
+    <main>
 
-        <h1>
-            <span data-edit="hero-titulo">MILITARY AWARDS</span>
-            <span class="gold" data-edit="hero-anio">2024</span>
-        </h1>
-
-        <div class="hero-line"></div>
-
-        <p class="hero-description" data-edit="hero-descripcion">
-            La primera edición de los premios oficiales de La Junta Militar.
-            Un reconocimiento a los momentos, las historias y los integrantes
-            que marcaron el año.
-        </p>
-    </section>
-
-    <!-- MILITAR DEL AÑO -->
-    <section class="main-award">
-        <div class="main-award-box">
-
-            <p class="main-award-label" data-edit="premio-etiqueta">EL MÁXIMO RECONOCIMIENTO</p>
-
-            <h2 data-edit="premio-titulo">MILITAR DEL AÑO 2024</h2>
-
-            <div class="main-award-winner" data-edit="premio-ganador">JUAN</div>
-
-            <p class="main-award-percent" data-edit="premio-porcentaje">50% DE LOS VOTOS</p>
-
-            <p class="main-award-description" data-edit="premio-descripcion">
-                3 de los 6 votos emitidos. Reconocido como el integrante
-                más destacado de La Junta Militar durante 2024.
+        <!-- PORTADA -->
+        <section class="hero">
+            <p class="hero-label" data-edit="hero-etiqueta">
+                ARCHIVO HISTÓRICO · PRIMERA EDICIÓN
             </p>
 
-        </div>
-    </section>
+            <h1>
+                <span data-edit="hero-titulo-1">MILITARY</span>
+                <span class="gold" data-edit="hero-titulo-2">AWARDS</span>
+            </h1>
 
-    <!-- RESULTADOS -->
-    <main class="results-section">
+            <div class="hero-line"></div>
 
-        <div class="section-heading">
-            <span data-edit="resultados-sobretitulo">LOS PREMIADOS</span>
-
-            <h2 data-edit="resultados-titulo">TERNA POR TERNA</h2>
-
-            <p data-edit="resultados-descripcion">
-                Todos los candidatos y resultados oficiales de la edición 2024.
+            <p class="hero-description" data-edit="hero-descripcion">
+                La primera edición de los premios oficiales de La Junta Militar.
+                Un reconocimiento a los momentos, las historias y los integrantes
+                que marcaron el año.
             </p>
 
-            <div class="gold-divider"></div>
-        </div>
+            <div class="edition-year" data-edit="hero-anio">2024</div>
 
-        <div class="results-grid" id="results-grid">
-            <!-- Las ternas se generan automáticamente con JavaScript -->
-        </div>
+            <div class="edition-status">
+                ARCHIVO HISTÓRICO
+            </div>
+        </section>
+
+        <!-- MILITAR DEL AÑO -->
+        <section class="main-award">
+            <div class="main-award-box">
+
+                <p class="main-award-label" data-edit="premio-etiqueta">
+                    MÁXIMO RECONOCIMIENTO
+                </p>
+
+                <h2 data-edit="premio-titulo">MILITAR DEL AÑO</h2>
+
+                <div class="main-award-divider"></div>
+
+                <p class="main-award-winner" data-edit="premio-ganador">
+                    JUAN
+                </p>
+
+                <p class="main-award-percent" data-edit="premio-porcentaje">
+                    50% DE LOS VOTOS
+                    <span class="detalle">· 3 DE 6 VOTOS</span>
+                </p>
+
+                <p class="main-award-description" data-edit="premio-descripcion">
+                    Obtuvo 3 de los 6 votos emitidos y fue reconocido como
+                    el integrante más destacado de La Junta Militar durante 2024.
+                </p>
+
+                <div class="official-winner" data-edit="premio-sello">
+                    GANADOR OFICIAL
+                </div>
+
+            </div>
+        </section>
+
+        <!-- RESULTADOS -->
+        <section class="results-section">
+
+            <div class="section-heading">
+                <p data-edit="resultados-sobretitulo">LOS RESULTADOS</p>
+
+                <h2>
+                    <span data-edit="resultados-titulo">TERNAS</span>
+                    <span class="gold" data-edit="resultados-anio">2024</span>
+                </h2>
+
+                <div class="gold-divider"></div>
+
+                <small id="resumen-ternas">16 CATEGORÍAS · 6 VOTANTES</small>
+            </div>
+
+            <div class="results-grid" id="results-grid"></div>
+
+        </section>
 
     </main>
 
     <!-- FOOTER -->
     <footer>
-        <h3 data-edit="footer-marca">MILITARY AWARDS</h3>
+        <div class="footer-brand" data-edit="footer-marca">
+            LA JUNTA MILITAR
+        </div>
 
-        <p data-edit="footer-subtitulo">LA JUNTA MILITAR · EDICIÓN 2024</p>
+        <p data-edit="footer-subtitulo">MILITARY AWARDS 2024</p>
 
-        <p data-edit="footer-lema">ARCHIVO HISTÓRICO OFICIAL</p>
+        <small data-edit="footer-lema">
+            Archivo histórico oficial.
+        </small>
     </footer>
 
+    <!-- SCRIPTS DEL SITIO -->
     <script src="./js/sitio.js"></script>
     <script src="./js/carga.js"></script>
     <script src="./js/ternas.js"></script>
 
-    <!-- RESULTADOS (datos originales: el admin los puede cambiar desde «Editar ternas») -->
+    <!-- RESULTADOS OFICIALES 2024 -->
     <script>
-
         const datos2024 = {
             totalVotes: 6,
+
             categories: [
 
                 {
-                    name: "Susto del año",
+                    name: "Susto del Año",
                     candidates: [
                         { name: "Seba en Gmod", votes: 1 },
                         { name: "Seba y Juan en Gmod", votes: 2 },
-                        { name: "Seba en DarckHours", votes: 3 }
+                        { name: "Seba en DarckHours", votes: 3, winner: true }
                     ]
                 },
 
                 {
-                    name: "Pollera del año",
+                    name: "Pollera del Año",
                     candidates: [
-                        { name: "Tomi", votes: 3 },
+                        { name: "Tomi", votes: 3, winner: true },
                         { name: "Sas", votes: 2 },
                         { name: "Wini", votes: 1 }
                     ]
                 },
 
                 {
-                    name: "Jugada del año",
+                    name: "Jugada del Año",
                     candidates: [
-                        { name: "La 'casi' victoria de Sas y Wini en el Truco", votes: 3 },
+                        { name: "La 'casi' victoria de Sas y Wini en el Truco", votes: 3, winner: true },
                         { name: "Las 33 kills de Juan en el CS", votes: 2 },
                         { name: "Goles Aéreos de Seba en Rocket", votes: 1 }
                     ]
                 },
 
                 {
-                    name: "Mejor aporte a la Junta",
+                    name: "Mejor Aporte a la Junta",
                     candidates: [
                         { name: "Tomi editando fotos y videos para YouTube", votes: 2 },
-                        { name: "Juan con su saludo de Gordillo y leyes nacionales", votes: 3 },
+                        { name: "Juan con su saludo de Gordillo y leyes nacionales", votes: 3, winner: true },
                         { name: "Wini traer a Sas a La Junta", votes: 1 }
                     ]
                 },
 
                 {
-                    name: "Tilteo del año",
+                    name: "Tilteo del Año",
                     candidates: [
-                        { name: "Juan contra Tomi en el Euro Truck", votes: 5 },
+                        { name: "Juan contra Tomi en el Euro Truck", votes: 5, winner: true },
                         { name: "Seba contra Tomi cuando le tiró un árbol en The Forest", votes: 1 }
                     ]
                 },
 
                 {
-                    name: "Dupla del año",
+                    name: "Dupla del Año",
                     candidates: [
-                        { name: "Seba y Juan", votes: 6 }
+                        { name: "Seba y Juan", votes: 6, winner: true }
                     ]
                 },
 
                 {
-                    name: "Juego del año",
+                    name: "Juego del Año",
                     candidates: [
-                        { name: "Rocket League", votes: 3 },
+                        { name: "Rocket League", votes: 3, winner: true },
                         { name: "GTA V", votes: 1 },
                         { name: "Garry's Mod", votes: 1 },
                         { name: "Minecraft", votes: 1 }
@@ -204,69 +247,69 @@
                 },
 
                 {
-                    name: "Laburante del año",
+                    name: "Laburante del Año",
                     candidates: [
-                        { name: "Wini", votes: 4 },
+                        { name: "Wini", votes: 4, winner: true },
                         { name: "Falopa", votes: 1 },
                         { name: "Sas", votes: 1 }
                     ]
                 },
 
                 {
-                    name: "Timbero del año",
+                    name: "Timbero del Año",
                     candidates: [
-                        { name: "Wini", votes: 3 },
+                        { name: "Wini", votes: 3, winner: true },
                         { name: "Papá de Wini", votes: 2 },
                         { name: "W I N I", votes: 1 }
                     ]
                 },
 
                 {
-                    name: "Militar del año",
+                    name: "Militar del Año",
                     main: true,
                     candidates: [
-                        { name: "Juan", votes: 3 },
+                        { name: "Juan", votes: 3, winner: true, official: true },
                         { name: "Seba", votes: 2 },
                         { name: "Sas", votes: 1 }
                     ]
                 },
 
                 {
-                    name: "Cadete del año",
+                    name: "Cadete del Año",
                     candidates: [
-                        { name: "Sas", votes: 5 },
+                        { name: "Sas", votes: 5, winner: true },
                         { name: "Falopa", votes: 1 }
                     ]
                 },
 
                 {
-                    name: "Momento del año",
+                    name: "Momento del Año",
                     candidates: [
-                        { name: "La Sirena de Falopa jugando Rocket", votes: 3 },
+                        { name: "La Sirena de Falopa jugando Rocket", votes: 3, winner: true },
                         { name: "Todos juntos por primera vez en Discord (prendimos cámara)", votes: 2 },
                         { name: "El famoso acuadance de Sas", votes: 1 }
                     ]
                 },
 
                 {
-                    name: "Desaparecido del año",
+                    name: "Desaparecido del Año",
                     candidates: [
-                        { name: "Wini (Todo el año)", votes: 6 }
+                        { name: "Wini (Todo el año)", votes: 6, winner: true }
                     ]
                 },
 
                 {
-                    name: "Juego decepción",
+                    name: "Juego Decepción",
                     candidates: [
-                        { name: "Golf It", votes: 4 },
+                        { name: "Golf It", votes: 4, winner: true },
                         { name: "Deceit 2", votes: 2 }
                     ]
                 },
 
                 {
-                    name: "Vicio del año",
+                    name: "Vicio del Año",
                     candidates: [
-                        { name: "Seba y Juan", votes: 3 },
+                        { name: "Seba y Juan", votes: 3, winner: true },
                         { name: "Seba", votes: 2 },
                         { name: "Juan", votes: 1 }
                     ]
@@ -275,7 +318,7 @@
                 {
                     name: "Mejores Externos LJM",
                     candidates: [
-                        { name: "Manu (Amigo de Juan)", votes: 3 },
+                        { name: "Manu (Amigo de Juan)", votes: 3, winner: true },
                         { name: "Santiago (Amigo de Juan)", votes: 1 },
                         { name: "Doctor (Integrante Charly)", votes: 1 },
                         { name: "Kevin (Rosarino amigo de Youtuber y Tomi)", votes: 1 }
@@ -285,54 +328,106 @@
             ]
         };
 
+        function plural(cantidad, singular, pluralTexto) {
+            return cantidad + " " +
+                (cantidad === 1 ? singular : pluralTexto);
+        }
+
         function dibujarTernas(datos, h) {
             const resultsGrid = document.getElementById("results-grid");
             resultsGrid.replaceChildren();
 
+            document.getElementById("resumen-ternas").textContent =
+                plural(datos.categories.length, "CATEGORÍA", "CATEGORÍAS") +
+                " · " +
+                plural(datos.totalVotes, "VOTANTE", "VOTANTES");
+
             if (!datos.categories.length) {
-                resultsGrid.innerHTML = '<p class="results-empty">Todavía no hay ternas cargadas.</p>';
+                resultsGrid.innerHTML =
+                    '<p class="results-empty">Todavía no hay ternas cargadas.</p>';
                 return;
             }
 
             datos.categories.forEach((category, index) => {
+
                 const card = document.createElement("article");
-                card.className = category.main ? "result-card main-category" : "result-card";
+
+                card.className = category.main
+                    ? "result-card destacada"
+                    : "result-card";
 
                 const candidatesHTML = category.candidates.map(candidate => {
+
                     const estado = h.estadoCandidato(candidate, category);
 
-                    let label = "";
-                    if (estado === "oficial") label = '<span class="winner-label">GANADOR OFICIAL</span>';
-                    else if (estado === "ganador") label = '<span class="winner-label">GANADOR</span>';
-                    else if (estado === "empate") label = '<span class="winner-label tie-label">EMPATE</span>';
+                    let statusHTML = "";
+
+                    if (estado === "oficial") {
+                        statusHTML =
+                            '<span class="winner-label official-label">GANADOR OFICIAL</span>';
+                    } else if (estado === "ganador") {
+                        statusHTML =
+                            '<span class="winner-label">GANADOR</span>';
+                    } else if (estado === "empate") {
+                        statusHTML =
+                            '<span class="tie-label">EMPATE EN VOTOS</span>';
+                    }
 
                     return `
                         <div class="candidate">
                             <div class="candidate-info">
-                                <span class="candidate-name">${h.escapeHTML(candidate.name)} ${label}</span>
-                                <span class="candidate-percent">${h.formatoPorcentaje(candidate.votes, datos.totalVotes)}</span>
+                                <span class="candidate-name">
+                                    ${h.escapeHTML(candidate.name)}
+                                </span>
+
+                                <div class="candidate-result">
+                                    <span class="candidate-percent">
+                                        ${h.formatoPorcentaje(candidate.votes, datos.totalVotes)}
+                                    </span>
+
+                                    <span class="candidate-votes">
+                                        ${plural(candidate.votes, "voto", "votos")}
+                                    </span>
+                                </div>
                             </div>
 
                             <div class="progress-bar">
-                                <div class="progress-fill" style="width: ${h.anchoBarra(candidate.votes, datos.totalVotes)}%"></div>
+                                <div
+                                    class="progress-fill ${estado === "oficial" ? "official-fill" : ""}"
+                                    style="width: ${h.anchoBarra(candidate.votes, datos.totalVotes)}%">
+                                </div>
                             </div>
+
+                            ${statusHTML}
                         </div>
                     `;
                 }).join("");
 
                 card.innerHTML = `
-                    <span class="category-number">TERNA Nº ${String(index + 1).padStart(2, "0")}</span>
-                    <h3>${h.escapeHTML(category.name)}</h3>
-                    ${candidatesHTML || '<p class="results-empty">Sin candidatos todavía.</p>'}
+                    <div class="main-category">
+                        <span class="category-number">
+                            ${String(index + 1).padStart(2, "0")}
+                        </span>
+
+                        <h3>${h.escapeHTML(category.name)}</h3>
+                    </div>
+
+                    <div class="candidate-list">
+                        ${candidatesHTML ||
+                    '<p class="results-empty">Sin candidatos todavía.</p>'}
+                    </div>
                 `;
 
                 resultsGrid.appendChild(card);
             });
         }
 
-        Ternas.iniciar({ datos: datos2024, render: dibujarTernas });
-
+        Ternas.iniciar({
+            datos: datos2024,
+            render: dibujarTernas
+        });
     </script>
 
 </body>
+
 </html>

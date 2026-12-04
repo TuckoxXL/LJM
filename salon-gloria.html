@@ -1,0 +1,661 @@
+
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+
+    <title>Salón de la Gloria | Military Awards</title>
+
+    <!-- Mantener el tema seleccionado -->
+    <script>
+        (function () {
+            try {
+                var tema = localStorage.getItem('ma-tema');
+                if (tema === 'light' || tema === 'dark') {
+                    document.documentElement.setAttribute('data-theme', tema);
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="./Css/index.css">
+    <link rel="stylesheet" href="./Css/sitio.css">
+    <link rel="stylesheet" href="./Css/salon-gloria.css">
+</head>
+
+<body data-pagina="salon-gloria">
+
+    <!-- PANTALLA DE CARGA -->
+    <div id="ma-carga" role="status" aria-live="polite" aria-label="Cargando">
+        <div class="ma-carga-logo">
+            <img src="./img/logo-ljm.webp" alt="Escudo de La Junta Militar"
+                width="330" height="330" fetchpriority="high">
+            <div class="ma-carga-barrido"></div>
+        </div>
+
+        <div class="ma-carga-info">
+            <p class="ma-carga-marca">MILITARY AWARDS</p>
+            <div class="ma-carga-barra"><span></span></div>
+            <div class="ma-carga-linea">
+                <span data-carga-texto>Estableciendo conexión</span>
+                <b data-carga-pct>0%</b>
+            </div>
+        </div>
+    </div>
+
+    <noscript>
+        <style>#ma-carga { display: none; }</style>
+    </noscript>
+
+
+    <!-- HEADER -->
+    <header class="glory-header">
+
+        <a href="./index.html" class="brand">
+            <div class="brand-symbol">LJM</div>
+
+            <div class="brand-text">
+                <h2>MILITARY AWARDS</h2>
+                <p>LA JUNTA MILITAR</p>
+            </div>
+        </a>
+
+        <div class="ma-header-actions">
+            <a href="./index.html" class="glory-back">
+                ← VOLVER AL INICIO
+            </a>
+
+            <button type="button"
+                class="ma-theme-toggle"
+                data-tema-boton
+                aria-label="Cambiar tema">
+            </button>
+
+            <button type="button"
+                class="ma-session-button"
+                data-sesion-boton>
+                Iniciar sesión
+            </button>
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- PRESENTACIÓN -->
+        <section class="glory-hero">
+
+            <div class="glory-hero-content">
+
+                <p class="glory-overline">
+                    EL REGISTRO DE LOS CAMPEONES
+                </p>
+
+                <h1>
+                    SALÓN DE LA
+                    <span>GLORIA</span>
+                </h1>
+
+                <div class="glory-divider"></div>
+
+                <p class="glory-description">
+                    Un registro histórico de los ganadores de los
+                    Military Awards. Cada terna, cada reconocimiento
+                    y cada nombre que consiguió un lugar en nuestra historia.
+                </p>
+
+                <div class="glory-years">
+                    <span>2026</span>
+                    <i></i>
+                    <span>2025</span>
+                    <i></i>
+                    <span>2024</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HISTORIAL DE TERNAS -->
+        <section class="glory-section">
+
+            <div class="glory-section-heading">
+
+                <p class="glory-overline">
+                    HISTORIAL DE DISTINCIONES
+                </p>
+
+                <h2>
+                    LAS TERNAS
+                    <span>DE LA HISTORIA</span>
+                </h2>
+
+                <div class="glory-divider"></div>
+
+                <p>
+                    Las categorías están organizadas individualmente.
+                    Dentro de cada una se encuentran sus ganadores,
+                    desde la edición más reciente hasta la primera.
+                </p>
+
+            </div>
+
+
+            <div class="glory-grid">
+
+
+                <!-- 01 -->
+                <article class="glory-card">
+                    <div class="glory-card-top">
+                        <span class="glory-number">TERNA Nº 01</span>
+                        <span class="glory-category-icon">★</span>
+                    </div>
+
+                    <h3>Machado del Año</h3>
+
+                    <div class="glory-winners">
+                        <div class="glory-winner">
+                            <span class="winner-year">2026</span>
+                            <span class="winner-name">Juan</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- 02 -->
+                <article class="glory-card">
+                    <div class="glory-card-top">
+                        <span class="glory-number">TERNA Nº 02</span>
+                        <span class="glory-category-icon">◆</span>
+                    </div>
+
+                    <h3>Juego Decepción del Año</h3>
+
+                    <div class="glory-winners">
+                        <div class="glory-winner">
+                            <span class="winner-year">2026</span>
+                            <span class="winner-name">Tom Clancy's Ghost Recon Wildlands</span>
+                        </div>
+
+                        <div class="glory-winner">
+                            <span class="winner-year">2025</span>
+                            <span class="winner-name">Rainbow Six Siege</span>
+                        </div>
+
+                        <div class="glory-winner">
+                            <span class="winner-year">2024</span>
+                            <span class="winner-name">Golf It</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- 03 -->
+                <article class="glory-card">
+                    <div class="glory-card-top">
+                        <span class="glory-number">TERNA Nº 03</span>
+                        <span class="glory-category-icon">◆</span>
+                    </div>
+
+                    <h3>Juego del Año</h3>
+
+                    <div class="glory-winners">
+                        <div class="glory-winner">
+                            <span class="winner-year">2026</span>
+                            <span class="winner-name">CS2</span>
+                        </div>
+
+                        <div class="glory-winner">
+                            <span class="winner-year">2025</span>
+                            <span class="winner-name">CS2</span>
+                        </div>
+
+                        <div class="glory-winner">
+                            <span class="winner-year">2024</span>
+                            <span class="winner-name">Rocket League</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- 04 -->
+                <article class="glory-card">
+                    <div class="glory-card-top">
+                        <span class="glory-number">TERNA Nº 04</span>
+                        <span class="glory-category-icon">★</span>
+                    </div>
+
+                    <h3>Mejor Viewer</h3>
+
+                    <div class="glory-winners">
+                        <div class="glory-winner">
+                            <span class="winner-year">2026</span>
+                            <span class="winner-name">Valentina (Novia de Sas)</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- 05 -->
+                <article class="glory-card">
+                    <div class="glory-card-top">
+                        <span class="glory-number">TERNA Nº 05</span>
+                        <span class="glory-category-icon">◆</span>
+                    </div>
+
+                    <h3>Desaparecido del Año</h3>
+
+                    <div class="glory-winners">
+                        <div class="glory-winner">
+                            <span class="winner-year">2026</span>
+                            <span class="winner-name">Sas</span>
+                        </div>
+
+                        <div class="glory-winner">
+                            <span class="winner-year">2025</span>
+                            <span class="winner-name">Falopa (Mes y medio)</span>
+                        </div>
+
+                        <div class="glory-winner">
+                            <span class="winner-year">2024</span>
+                            <span class="winner-name">Wini (Todo el año)</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- 06 -->
+                <article class="glory-card">
+                    <div class="glory-card-top">
+                        <span class="glory-number">TERNA Nº 06</span>
+                        <span class="glory-category-icon">★</span>
+                    </div>
+
+                    <h3>Mejor Papá</h3>
+
+                    <div class="glory-winners">
+                        <div class="glory-winner">
+                            <span class="winner-year">2026</span>
+                            <span class="winner-name">Alberto III</span>
+                        </div>
+
+                        <div class="glory-winner">
+                            <span class="winner-year">2025</span>
+                            <span class="winner-name">Alberto I</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- 07 -->
+                <article class="glory-card">
+                    <div class="glory-card-top">
+                        <span class="glory-number">TERNA Nº 07</span>
+                        <span class="glory-category-icon">◆</span>
+                    </div>
+
+                    <h3>Laburante del Año</h3>
+
+                    <div class="glory-winners">
+                        <div class="glory-winner">
+                            <span class="winner-year">2026</span>
+                            <span class="winner-name">Juan</span>
+                        </div>
+
+                        <div class="glory-winner">
+                            <span class="winner-year">2024</span>
+                            <span class="winner-name">Wini</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- 08 -->
+                <article class="glory-card">
+                    <div class="glory-card-top">
+                        <span class="glory-number">TERNA Nº 08</span>
+                        <span class="glory-category-icon">◆</span>
+                    </div>
+
+                    <h3>Mejores Externos LJM</h3>
+
+                    <div class="glory-winners">
+                        <div class="glory-winner">
+                            <span class="winner-year">2026</span>
+                            <span class="winner-name">Vale (Amigo de Seba)</span>
+                        </div>
+
+                        <div class="glory-winner">
+                            <span class="winner-year">2025</span>
+                            <span class="winner-name">Carleto (Cuñado de Tomi)</span>
+                        </div>
+
+                        <div class="glory-winner">
+                            <span class="winner-year">2024</span>
+                            <span class="winner-name">Manu (Amigo de Juan)</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- 09 -->
+                <article class="glory-card">
+                    <div class="glory-card-top">
+                        <span class="glory-number">TERNA Nº 09</span>
+                        <span class="glory-category-icon">★</span>
+                    </div>
+
+                    <h3>Mejor Momento Salta</h3>
+
+                    <div class="glory-winners">
+                        <div class="glory-winner">
+                            <span class="winner-year">2026</span>
+                            <span class="winner-name">Caída de Tomi del techo</span>
+                        </div>
+
+                        <div class="glory-winner">
+                            <span class="winner-year">2025</span>
+                            <span class="winner-name">Monopolio Mafioso (Todos)</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- 10 -->
+                <article class="glory-card glory-card-main">
+                    <div class="glory-card-top">
+                        <span class="glory-number">TERNA Nº 10</span>
+                        <span class="glory-category-icon">♛</span>
+                    </div>
+
+                    <h3>Militar del Año</h3>
+
+                    <div class="glory-winners">
+                        <div class="glory-winner">
+                            <span class="winner-year">2026</span>
+                            <span class="winner-name">Wini</span>
+                        </div>
+
+                        <div class="glory-winner">
+                            <span class="winner-year">2025</span>
+                            <span class="winner-name">Seba</span>
+                        </div>
+
+                        <div class="glory-winner">
+                            <span class="winner-year">2024</span>
+                            <span class="winner-name">Juan</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- 11 -->
+                <article class="glory-card">
+                    <div class="glory-card-top">
+                        <span class="glory-number">TERNA Nº 11</span>
+                        <span class="glory-category-icon">◆</span>
+                    </div>
+
+                    <h3>Aporte del Año</h3>
+
+                    <div class="glory-winners">
+                        <div class="glory-winner">
+                            <span class="winner-year">2025</span>
+                            <span class="winner-name">Juan con la creación del pontificado</span>
+                        </div>
+
+                        <div class="glory-winner">
+                            <span class="winner-year">2024</span>
+                            <span class="winner-name">Juan con su saludo de Gordillo y leyes nacionales</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- 12 -->
+                <article class="glory-card">
+                    <div class="glory-card-top">
+                        <span class="glory-number">TERNA Nº 12</span>
+                        <span class="glory-category-icon">◆</span>
+                    </div>
+
+                    <h3>Cadete del Año</h3>
+
+                    <div class="glory-winners">
+                        <div class="glory-winner">
+                            <span class="winner-year">2025</span>
+                            <span class="winner-name">Tomi Grande</span>
+                        </div>
+
+                        <div class="glory-winner">
+                            <span class="winner-year">2024</span>
+                            <span class="winner-name">Sas</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- 13 -->
+                <article class="glory-card">
+                    <div class="glory-card-top">
+                        <span class="glory-number">TERNA Nº 13</span>
+                        <span class="glory-category-icon">◆</span>
+                    </div>
+
+                    <h3>Dupla del Año</h3>
+
+                    <div class="glory-winners">
+                        <div class="glory-winner">
+                            <span class="winner-year">2025</span>
+                            <span class="winner-name">Juan y Seba</span>
+                        </div>
+
+                        <div class="glory-winner">
+                            <span class="winner-year">2024</span>
+                            <span class="winner-name">Seba y Juan</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- 14 -->
+                <article class="glory-card">
+                    <div class="glory-card-top">
+                        <span class="glory-number">TERNA Nº 14</span>
+                        <span class="glory-category-icon">◆</span>
+                    </div>
+
+                    <h3>Momento del Año</h3>
+
+                    <div class="glory-winners">
+                        <div class="glory-winner">
+                            <span class="winner-year">2025</span>
+                            <span class="winner-name">Se metió un puto murciélago (Enano)</span>
+                        </div>
+
+                        <div class="glory-winner">
+                            <span class="winner-year">2024</span>
+                            <span class="winner-name">La Sirena de Falopa jugando Rocket</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- 15 -->
+                <article class="glory-card">
+                    <div class="glory-card-top">
+                        <span class="glory-number">TERNA Nº 15</span>
+                        <span class="glory-category-icon">◆</span>
+                    </div>
+
+                    <h3>Mayor Fail del Año</h3>
+
+                    <div class="glory-winners">
+                        <div class="glory-winner">
+                            <span class="winner-year">2025</span>
+                            <span class="winner-name">Ahora cagaron (Tomi Grande)</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- 16 -->
+                <article class="glory-card">
+                    <div class="glory-card-top">
+                        <span class="glory-number">TERNA Nº 16</span>
+                        <span class="glory-category-icon">◆</span>
+                    </div>
+
+                    <h3>Mejor Clip de Stream</h3>
+
+                    <div class="glory-winners">
+                        <div class="glory-winner">
+                            <span class="winner-year">2025</span>
+                            <span class="winner-name">De 9 a 4</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- 17 -->
+                <article class="glory-card">
+                    <div class="glory-card-top">
+                        <span class="glory-number">TERNA Nº 17</span>
+                        <span class="glory-category-icon">◆</span>
+                    </div>
+
+                    <h3>Susto del Año</h3>
+
+                    <div class="glory-winners">
+                        <div class="glory-winner">
+                            <span class="winner-year">2024</span>
+                            <span class="winner-name">Seba en DarckHours</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- 18 -->
+                <article class="glory-card">
+                    <div class="glory-card-top">
+                        <span class="glory-number">TERNA Nº 18</span>
+                        <span class="glory-category-icon">◆</span>
+                    </div>
+
+                    <h3>Pollera del Año</h3>
+
+                    <div class="glory-winners">
+                        <div class="glory-winner">
+                            <span class="winner-year">2024</span>
+                            <span class="winner-name">Tomi</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- 19 -->
+                <article class="glory-card">
+                    <div class="glory-card-top">
+                        <span class="glory-number">TERNA Nº 19</span>
+                        <span class="glory-category-icon">◆</span>
+                    </div>
+
+                    <h3>Jugada del Año</h3>
+
+                    <div class="glory-winners">
+                        <div class="glory-winner">
+                            <span class="winner-year">2024</span>
+                            <span class="winner-name">La 'casi' victoria de Sas y Wini en el Truco</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- 20 -->
+                <article class="glory-card">
+                    <div class="glory-card-top">
+                        <span class="glory-number">TERNA Nº 20</span>
+                        <span class="glory-category-icon">◆</span>
+                    </div>
+
+                    <h3>Tilteo del Año</h3>
+
+                    <div class="glory-winners">
+                        <div class="glory-winner">
+                            <span class="winner-year">2024</span>
+                            <span class="winner-name">Juan contra Tomi en el Euro Truck</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- 21 -->
+                <article class="glory-card">
+                    <div class="glory-card-top">
+                        <span class="glory-number">TERNA Nº 21</span>
+                        <span class="glory-category-icon">◆</span>
+                    </div>
+
+                    <h3>Timbero del Año</h3>
+
+                    <div class="glory-winners">
+                        <div class="glory-winner">
+                            <span class="winner-year">2024</span>
+                            <span class="winner-name">Wini</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- 22 -->
+                <article class="glory-card">
+                    <div class="glory-card-top">
+                        <span class="glory-number">TERNA Nº 22</span>
+                        <span class="glory-category-icon">◆</span>
+                    </div>
+
+                    <h3>Vicio del Año</h3>
+
+                    <div class="glory-winners">
+                        <div class="glory-winner">
+                            <span class="winner-year">2024</span>
+                            <span class="winner-name">Seba y Juan</span>
+                        </div>
+                    </div>
+                </article>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="glory-footer">
+        <div class="footer-brand">LA JUNTA MILITAR</div>
+        <p>MILITARY AWARDS</p>
+        <small>Los nombres que hicieron historia.</small>
+    </footer>
+
+
+    <script src="./js/sitio.js"></script>
+    <script src="./js/carga.js"></script>
+
+</body>
+</html>

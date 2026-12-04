@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+
+    <title>Paseo de los Famosos | LJM Military Awards</title>
+
+    <script>
+        (function () {
+            try {
+                var tema = localStorage.getItem('ma-tema');
+                if (tema === 'light' || tema === 'dark') {
+                    document.documentElement.setAttribute('data-theme', tema);
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="./Css/index.css">
+    <link rel="stylesheet" href="./Css/sitio.css">
+    <link rel="stylesheet" href="./Css/paseo-famosos.css">
+</head>
+
+<body data-pagina="paseo-famosos">
+
+    <!-- PANTALLA DE CARGA -->
+    <div id="ma-carga" role="status" aria-live="polite" aria-label="Cargando">
+        <div class="ma-carga-logo">
+            <img src="./img/logo-ljm.webp"
+                alt="Escudo de La Junta Militar"
+                width="330"
+                height="330"
+                fetchpriority="high">
+            <div class="ma-carga-barrido"></div>
+        </div>
+
+        <div class="ma-carga-info">
+            <p class="ma-carga-marca">MILITARY AWARDS</p>
+            <div class="ma-carga-barra"><span></span></div>
+            <div class="ma-carga-linea">
+                <span data-carga-texto>Estableciendo conexión</span>
+                <b data-carga-pct>0%</b>
+            </div>
+        </div>
+    </div>
+
+    <noscript>
+        <style>#ma-carga { display: none; }</style>
+    </noscript>
+
+
+    <!-- ENCABEZADO -->
+    <header>
+
+        <a href="./index.html" class="brand">
+            <div class="brand-symbol">LJM</div>
+
+            <div class="brand-text">
+                <span>LA JUNTA MILITAR</span>
+                <small>MILITARY AWARDS</small>
+            </div>
+        </a>
+
+        <div class="ma-header-actions">
+
+            <a href="./index.html" class="back-link">
+                ← VOLVER AL INICIO
+            </a>
+
+            <button
+                type="button"
+                class="ma-theme-toggle"
+                data-tema-boton
+                aria-label="Cambiar tema">
+            </button>
+
+            <button
+                type="button"
+                class="ma-session-button"
+                data-sesion-boton>
+                Iniciar sesión
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- PORTADA -->
+        <section class="famosos-hero">
+
+            <div class="famosos-hero-content">
+
+                <p class="famosos-overline">
+                    LAS FIGURAS DE NUESTRA HISTORIA
+                </p>
+
+                <h1>
+                    PASEO DE LOS
+                    <span>FAMOSOS</span>
+                </h1>
+
+                <div class="famosos-divider"></div>
+
+                <p class="famosos-intro">
+                    Un reconocimiento a quienes forman parte de La Junta Militar.
+                    Integrantes, personalidades y figuras que dejaron su huella
+                    en la historia de nuestra comunidad.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTEGRANTES PRINCIPALES -->
+        <section class="famosos-section">
+
+            <div class="famosos-section-heading">
+
+                <p class="famosos-overline">LA JUNTA MILITAR</p>
+
+                <h2>
+                    INTEGRANTES
+                    <span>PRINCIPALES</span>
+                </h2>
+
+                <div class="famosos-divider"></div>
+
+                <p>
+                    Los siete integrantes que forman el núcleo de nuestra historia.
+                </p>
+
+            </div>
+
+
+            <div class="famosos-grid">
+
+
+                <!-- SEBA -->
+                <article class="famoso-card">
+
+                    <div class="famoso-imagen">
+                        <span>IMAGEN AQUÍ</span>
+                    </div>
+
+                    <div class="famoso-info">
+                        <span class="famoso-rango">INTEGRANTE PRINCIPAL</span>
+                        <h3>Seba</h3>
+
+                        <div class="famoso-linea"></div>
+
+                        <p>
+                            Descripción pendiente.
+                            Aquí irá la presentación y la historia de este integrante
+                            dentro de La Junta Militar.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <!-- JUAN -->
+                <article class="famoso-card">
+
+                    <div class="famoso-imagen">
+                        <span>IMAGEN AQUÍ</span>
+                    </div>
+
+                    <div class="famoso-info">
+                        <span class="famoso-rango">INTEGRANTE PRINCIPAL</span>
+                        <h3>Juan</h3>
+
+                        <div class="famoso-linea"></div>
+
+                        <p>
+                            Descripción pendiente.
+                            Aquí irá la presentación y la historia de este integrante
+                            dentro de La Junta Militar.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <!-- WINNIE -->
+                <article class="famoso-card">
+
+                    <div class="famoso-imagen">
+                        <span>IMAGEN AQUÍ</span>
+                    </div>
+
+                    <div class="famoso-info">
+                        <span class="famoso-rango">INTEGRANTE PRINCIPAL</span>
+                        <h3>Wini</h3>
+
+                        <div class="famoso-linea"></div>
+
+                        <p>
+                            Descripción pendiente.
+                            Aquí irá la presentación y la historia de este integrante
+                            dentro de La Junta Militar.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <!-- SAS -->
+                <article class="famoso-card">
+
+                    <div class="famoso-imagen">
+                        <span>IMAGEN AQUÍ</span>
+                    </div>
+
+                    <div class="famoso-info">
+                        <span class="famoso-rango">INTEGRANTE PRINCIPAL</span>
+                        <h3>Sas</h3>
+
+                        <div class="famoso-linea"></div>
+
+                        <p>
+                            Descripción pendiente.
+                            Aquí irá la presentación y la historia de este integrante
+                            dentro de La Junta Militar.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <!-- TOMMY -->
+                <article class="famoso-card">
+
+                    <div class="famoso-imagen">
+                        <span>IMAGEN AQUÍ</span>
+                    </div>
+
+                    <div class="famoso-info">
+                        <span class="famoso-rango">INTEGRANTE PRINCIPAL</span>
+                        <h3>Tomi</h3>
+
+                        <div class="famoso-linea"></div>
+
+                        <p>
+                            Descripción pendiente.
+                            Aquí irá la presentación y la historia de este integrante
+                            dentro de La Junta Militar.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <!-- EL ENANO -->
+                <article class="famoso-card">
+
+                    <div class="famoso-imagen">
+                        <span>IMAGEN AQUÍ</span>
+                    </div>
+
+                    <div class="famoso-info">
+                        <span class="famoso-rango">INTEGRANTE PRINCIPAL</span>
+                        <h3>Enano</h3>
+
+                        <div class="famoso-linea"></div>
+
+                        <p>
+                            Descripción pendiente.
+                            Aquí irá la presentación y la historia de este integrante
+                            dentro de La Junta Militar.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <!-- SANTINO -->
+                <article class="famoso-card">
+
+                    <div class="famoso-imagen">
+                        <span>IMAGEN AQUÍ</span>
+                    </div>
+
+                    <div class="famoso-info">
+                        <span class="famoso-rango">INTEGRANTE PRINCIPAL</span>
+                        <h3>Santino</h3>
+
+                        <div class="famoso-linea"></div>
+
+                        <p>
+                            Descripción pendiente.
+                            Aquí irá la presentación y la historia de este integrante
+                            dentro de La Junta Militar.
+                        </p>
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- SEPARADOR DE EXTRAS -->
+        <div class="famosos-separador">
+
+            <div class="famosos-separador-linea"></div>
+
+            <div class="famosos-separador-texto">
+                <span>PERSONALIDADES INVITADAS</span>
+                <h2>EXTRAS DE <strong>LJM</strong></h2>
+                <p>Figuras que también forman parte de nuestra historia.</p>
+            </div>
+
+            <div class="famosos-separador-linea"></div>
+
+        </div>
+
+
+        <!-- EXTRAS -->
+        <section class="famosos-section famosos-extras">
+
+            <div class="famosos-grid">
+
+
+                 <!-- THIAGO -->
+                <article class="famoso-card">
+
+                    <div class="famoso-imagen">
+                        <span>IMAGEN AQUÍ</span>
+                    </div>
+
+                    <div class="famoso-info">
+                        <span class="famoso-rango">EXTRA DE LJM</span>
+                        <h3>Thiago</h3>
+
+                        <div class="famoso-linea"></div>
+
+                        <p>
+                            Descripción pendiente.
+                            Aquí irá su presentación y su vínculo con La Junta Militar.
+                        </p>
+                    </div>
+
+                </article>
+
+                <!-- MANU -->
+                <article class="famoso-card">
+
+                    <div class="famoso-imagen">
+                        <span>IMAGEN AQUÍ</span>
+                    </div>
+
+                    <div class="famoso-info">
+                        <span class="famoso-rango">EXTRA DE LJM</span>
+                        <h3>Manu</h3>
+
+                        <div class="famoso-linea"></div>
+
+                        <p>
+                            Descripción pendiente.
+                            Aquí irá su presentación y su vínculo con La Junta Militar.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <!-- CARLETO -->
+                <article class="famoso-card">
+
+                    <div class="famoso-imagen">
+                        <span>IMAGEN AQUÍ</span>
+                    </div>
+
+                    <div class="famoso-info">
+                        <span class="famoso-rango">EXTRA DE LJM</span>
+                        <h3>Carleto</h3>
+
+                        <div class="famoso-linea"></div>
+
+                        <p>
+                            Descripción pendiente.
+                            Aquí irá su presentación y su vínculo con La Junta Militar.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <!-- VALENTÍN -->
+                <article class="famoso-card">
+
+                    <div class="famoso-imagen">
+                        <span>IMAGEN AQUÍ</span>
+                    </div>
+
+                    <div class="famoso-info">
+                        <span class="famoso-rango">EXTRA DE LJM</span>
+                        <h3>Valentín</h3>
+
+                        <div class="famoso-linea"></div>
+
+                        <p>
+                            Descripción pendiente.
+                            Aquí irá su presentación y su vínculo con La Junta Militar.
+                        </p>
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <div class="footer-brand">LA JUNTA MILITAR</div>
+        <p>MILITARY AWARDS</p>
+        <small>La historia se construye entre todos.</small>
+    </footer>
+
+
+    <script src="./js/sitio.js"></script>
+    <script src="./js/carga.js"></script>
+
+</body>
+</html>

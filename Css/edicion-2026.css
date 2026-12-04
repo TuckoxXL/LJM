@@ -1,99 +1,614 @@
-/* EDICIÓN 2026
-   Se carga después de edicion-2025.css: solo cambia lo que hace falta. */
+
+/* =========================================
+   MILITARY AWARDS 2026
+   TERCERA EDICIÓN - IDENTIDAD ROJA
+   Base visual: edición 2025
+========================================= */
+
+
+/* =========================================
+   PALETA GENERAL
+========================================= */
 
 :root {
-    --background: #0a0908;
-    --surface: #13110e;
-    --header-bg: #0d0b09;
-    --hero-a: #17130c;
-    --hero-b: #0a0908;
-    --track: #2b2720;
-    --footer-bg: #080706;
+    --background: #0a0809;
+    --surface: #151012;
+    --header-bg: #0d090a;
+
+    --hero-a: #211014;
+    --hero-b: #0a0809;
+
+    --track: #302126;
+    --footer-bg: #080607;
+
+    --red: #da364c;
+    --red-light: #c5535c;
+    --red-dark: #5f1c27;
+
+    --red-border: rgba(169, 77, 89, 0.25);
+    --red-glow: rgba(169, 77, 89, 0.13);
 }
+
+
+/* =========================================
+   MODO CLARO
+========================================= */
 
 :root[data-theme="light"] {
-    --background: #f6f1e7;
-    --surface: #fffdf8;
-    --header-bg: #efe8db;
-    --hero-a: #f1e6cf;
-    --hero-b: #f6f1e7;
-    --track: #e7dfcf;
-    --footer-bg: #ebe3d4;
+    --background: #f5eeee;
+    --surface: #fff9f8;
+    --header-bg: #f0e5e5;
+
+    --hero-a: #f0dfe1;
+    --hero-b: #f7f1ef;
+
+    --track: #e6d7d8;
+    --footer-bg: #eee3e3;
+
+    --red: #98414d;
+    --red-light: #a94d59;
+    --red-dark: #74303a;
+
+    --red-border: rgba(152, 65, 77, 0.25);
+    --red-glow: rgba(152, 65, 77, 0.10);
 }
 
-/* Brillo dorado en lugar del verde de 2025 */
+
+/* =========================================
+   PORTADA
+========================================= */
+
 .hero {
+    position: relative;
+    overflow: hidden;
+
     background:
-        radial-gradient(ellipse at center, rgba(198, 164, 91, 0.14), transparent 65%),
-        linear-gradient(180deg, var(--hero-a), var(--hero-b));
+        radial-gradient(
+            ellipse at center,
+            var(--red-glow),
+            transparent 67%
+        ),
+        linear-gradient(
+            180deg,
+            var(--hero-a),
+            var(--hero-b)
+        );
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -45%);
+
+    border-radius: 50%;
+    border: 1px solid rgba(169, 77, 89, 0.07);
+
+    pointer-events: none;
+}
+
+.hero-label {
+    color: var(--red-light);
+}
+
+.hero h1 .gold {
+    color: var(--gold);
+}
+
+.hero-line {
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--red-light),
+        var(--gold),
+        transparent
+    );
+}
+
+.edition-year {
+    color: var(--red-light);
+}
+
+
+/* =========================================
+   ESTADO DE EDICIÓN
+========================================= */
+
+.edition-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-top: 22px;
+    padding: 9px 15px;
+
+    border: 1px solid var(--red-border);
+    background: rgba(169, 77, 89, 0.09);
+
+    color: var(--red-light);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.edition-status span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--red-light);
+    box-shadow: 0 0 9px var(--red);
+}
+
+
+/* =========================================
+   PREMIO PRINCIPAL
+========================================= */
+
+.main-award-box {
+    position: relative;
+    overflow: hidden;
+
+    border: 1px solid var(--red-border);
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(169, 77, 89, 0.17),
+            transparent 72%
+        ),
+        linear-gradient(
+            145deg,
+            #211216,
+            var(--surface)
+        );
+}
+
+:root[data-theme="light"] .main-award-box {
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(169, 77, 89, 0.10),
+            transparent 72%
+        ),
+        linear-gradient(
+            145deg,
+            #f3e3e3,
+            var(--surface)
+        );
+}
+
+.main-award-box::before,
+.main-award-box::after {
+    content: "";
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    border: 1px solid rgba(169, 77, 89, 0.14);
+    transform: rotate(45deg);
+    pointer-events: none;
+}
+
+.main-award-box::before {
+    top: -75px;
+    left: -75px;
+}
+
+.main-award-box::after {
+    bottom: -75px;
+    right: -75px;
+}
+
+.main-award-label {
+    color: var(--red-light);
+}
+
+.main-award-divider {
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--red-light),
+        var(--gold),
+        transparent
+    );
+}
+
+.main-award-winner {
+    color: var(--gold-light);
+    text-shadow: 0 0 25px rgba(201, 164, 92, 0.12);
+}
+
+.main-award-percent {
+    color: var(--red-light);
+}
+
+.official-winner {
+    border-color: var(--gold);
+    color: var(--gold-light);
+    background: rgba(201, 164, 92, 0.07);
+}
+
+
+/* =========================================
+   ENCABEZADO DE RESULTADOS
+========================================= */
+
+.section-heading > p {
+    color: var(--red-light);
+}
+
+.section-heading h2 .gold {
+    color: var(--gold);
+}
+
+.gold-divider {
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--red-light),
+        var(--gold),
+        transparent
+    );
+}
+
+
+/* =========================================
+   GRILLA DE TERNAS
+========================================= */
+
+.results-section {
+    max-width: 1350px;
+    margin: 0 auto;
+    padding: 35px 7% 100px;
+}
+
+.results-grid {
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 23px;
+}
+
+
+/* =========================================
+   TARJETAS
+========================================= */
+
+.result-card {
+    position: relative;
+    min-width: 0;
+    padding: 28px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(169, 77, 89, 0.055),
+            transparent 65%
+        ),
+        var(--surface);
+
+    border: 1px solid var(--card-border);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        background 0.3s ease;
+}
+
+.result-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--red-border);
+}
+
+.result-card.destacada {
+    border-color: var(--gold);
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            rgba(169, 77, 89, 0.17),
+            transparent 75%
+        ),
+        linear-gradient(
+            145deg,
+            #1c1115,
+            var(--surface)
+        );
+}
+
+:root[data-theme="light"] .result-card.destacada {
+    background:
+        radial-gradient(
+            ellipse at top,
+            rgba(169, 77, 89, 0.10),
+            transparent 75%
+        ),
+        linear-gradient(
+            145deg,
+            #f2e3e4,
+            var(--surface)
+        );
+}
+
+.result-card.destacada:hover {
+    border-color: var(--gold);
+}
+
+
+/* =========================================
+   NÚMERO Y NOMBRE DE TERNA
+========================================= */
+
+.main-category {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding-bottom: 19px;
+    margin-bottom: 22px;
+
+    border-bottom: 1px solid var(--red-border);
+}
+
+.category-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 39px;
+    height: 39px;
+    padding: 0 7px;
+
+    border: 1px solid var(--red-border);
+    background: rgba(169, 77, 89, 0.08);
+
+    color: var(--red-light);
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    letter-spacing: 1px;
+    opacity: 1;
+}
+
+.main-category h3 {
+    color: var(--text);
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.5px;
+}
+
+.result-card.destacada .category-number {
+    border-color: rgba(201, 164, 92, 0.4);
+    color: var(--gold-light);
+    background: rgba(201, 164, 92, 0.08);
+}
+
+.result-card.destacada .main-category h3 {
+    color: var(--gold-light);
+}
+
+
+/* =========================================
+   CANDIDATOS Y RESULTADOS
+========================================= */
+
+.candidate {
+    margin-bottom: 21px;
+}
+
+.candidate:last-child {
+    margin-bottom: 0;
+}
+
+.candidate-info {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 9px;
+}
+
+.candidate-name {
+    max-width: 70%;
+    color: var(--text);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.candidate-result {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex-shrink: 0;
+    gap: 3px;
+}
+
+.candidate-percent {
+    color: var(--red-light);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.candidate-votes {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+
+/* =========================================
+   BARRAS DE VOTACIÓN
+========================================= */
+
+.progress-bar {
+    width: 100%;
+    height: 5px;
+    background: var(--track);
+    overflow: hidden;
 }
 
 .progress-fill {
-    background: linear-gradient(90deg, #92713a, var(--gold));
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        var(--red-dark),
+        var(--red),
+        var(--red-light)
+    );
+    transition: width 0.8s ease;
 }
 
-/* Ternas todavía sin anunciar */
-.ternas-vacias {
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 50px 30px;
-    text-align: center;
-    border: 1px dashed var(--border);
-    background: var(--surface);
+.progress-fill.official-fill {
+    background: linear-gradient(
+        90deg,
+        #92713a,
+        var(--gold),
+        var(--gold-light)
+    );
 }
 
-.ternas-vacias[hidden] {
-    display: none;
+
+/* =========================================
+   ETIQUETAS DE RESULTADO
+========================================= */
+
+.winner-label,
+.tie-label {
+    display: inline-block;
+    margin-top: 9px;
+    padding: 6px 9px;
+
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
 }
 
-.ternas-vacias-icono {
-    font-size: 34px;
-    margin-bottom: 16px;
+.winner-label {
+    color: var(--red-light);
+    background: rgba(169, 77, 89, 0.10);
+    border: 1px solid var(--red-border);
 }
 
-.ternas-vacias h3 {
-    font-family: 'Cinzel', serif;
-    font-size: 18px;
-    font-weight: 500;
-    letter-spacing: 1px;
-    margin-bottom: 10px;
+.official-label {
+    color: var(--gold-light);
+    background: rgba(201, 164, 92, 0.10);
+    border-color: rgba(201, 164, 92, 0.35);
 }
 
-.ternas-vacias p {
+.tie-label {
     color: var(--muted);
-    font-size: 12px;
-    line-height: 1.8;
+    background: rgba(150, 150, 150, 0.08);
+    border: 1px solid rgba(150, 150, 150, 0.22);
 }
 
-/* Nominados (antes de que haya votos) */
-.nominee {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--card-border);
+
+/* =========================================
+   MILITAR DEL AÑO
+========================================= */
+
+.result-card.destacada .main-category {
+    border-bottom-color: rgba(201, 164, 92, 0.3);
 }
 
-.nominee:last-child {
-    border-bottom: 0;
+.result-card.destacada .candidate-percent {
+    color: var(--gold-light);
 }
 
-.nominee-mark {
-    width: 7px;
-    height: 7px;
-    flex-shrink: 0;
-    background: var(--gold);
-    transform: rotate(45deg);
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    border-top: 1px solid var(--red-border);
+    background: var(--footer-bg);
 }
 
-.nominee .candidate-name {
-    max-width: none;
-    flex: 1;
-    font-size: 12px;
+.footer-brand {
+    color: var(--gold);
 }
 
-.nominee .winner-label,
-.nominee .tie-label {
-    margin-top: 0;
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 850px) {
+
+    .results-section {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .results-grid {
+        grid-template-columns: 1fr;
+        max-width: 650px;
+    }
+
+}
+
+@media (max-width: 520px) {
+
+    .hero {
+        padding: 70px 20px 55px;
+    }
+
+    .hero h1 {
+        letter-spacing: 2px;
+    }
+
+    .main-award {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .main-award-box {
+        padding: 38px 18px;
+    }
+
+    .main-award-box h2 {
+        font-size: 18px;
+    }
+
+    .main-award-winner {
+        font-size: 38px;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .result-card {
+        padding: 23px 18px;
+    }
+
+    .main-category h3 {
+        font-size: 13px;
+    }
+
+    .candidate-name {
+        font-size: 10px;
+    }
+
+    .edition-status {
+        font-size: 7px;
+        letter-spacing: 1.5px;
+    }
+
+}
+
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .result-card,
+    .progress-fill {
+        transition: none;
+    }
+
 }
